@@ -17,11 +17,13 @@ public class CalculatorController {
 
             double sum = num1 + num2;
             double product = num1 * num2;
-
-            resultLabel.setText("Sum: " + sum + ", Product: " + product);
-
+            double subtract = num1 - num2;
+            double divide = (num2 != 0) ? num1 / num2 : Double.NaN;
+            resultLabel.setText(String.format("Sum: %.2f, Subtract: %.2f, Product: %.2f, Divide: %s",
+                    sum, subtract, product, (Double.isNaN(divide) ? "Undefined" : String.format("%.2f", divide))));
             // Save to DB
-            ResultService.saveResult(num1, num2, sum, product);
+            double safeDivide = (num2 == 0) ? 0 : num1 / num2;
+            ResultService.saveResult(num1, num2, sum, subtract, product, safeDivide);
 
         } catch (NumberFormatException e) {
             resultLabel.setText("Please enter valid numbers!");
